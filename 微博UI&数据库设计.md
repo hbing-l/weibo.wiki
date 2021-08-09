@@ -1,21 +1,22 @@
-# 微博UI及数据库设计
-## UI包括页面元素、页面逻辑和基本的SQL语句，数据库采用Postgresql
-### 登录界面
+**UI包括页面元素、页面逻辑和基本的SQL语句，数据库采用Postgresql**
+### 1. 登录界面
 ![登录界面](/Users/liuhanbing/Documents/javatrain/weibo/ui/登录界面.jpg)
-### 注册界面
+
+- 重置密码
+
+![重置密码](/Users/liuhanbing/Documents/javatrain/weibo/ui/重置密码.jpg)
+```
+Update user set password=new_password where id=user_id;
+```
+
+### 2. 注册界面
 ![注册界面](/Users/liuhanbing/Documents/javatrain/weibo/ui/注册界面.jpg)
 ```
 Insert into user (id, name, email, password) values (id, name, email, password);
 Update user set is_activated=true where id=user_id;
 ```
 
-### 重置密码
-![重置密码](/Users/liuhanbing/Documents/javatrain/weibo/ui/重置密码.jpg)
-```
-Update user set password=new_password where id=user_id;
-```
-
-### 主界面
+### 3. 主界面
 
 ![主界面](/Users/liuhanbing/Documents/javatrain/weibo/ui/主界面.jpg)
 
