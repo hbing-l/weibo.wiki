@@ -73,3 +73,33 @@ Insert into comment (id, message_id, content, comment_date) values (id, message_
 ```
 Select name from where name like 'name%'
 ```
+
+-------
+### <密码加密>
+1. 安装插件
+```
+create extension pgcrypto;
+```
+
+2. 加密函数实例
+
+- digest()
+- hmac()
+- crypt()
+
+crypt()和gen_salt()专用于密码哈希加密，crypt()计算哈希值，gen_salt()为crypt()提供算法参数，gen_salt()是随机产生一个值并传递给crypt()使用。
+
+插入：
+```
+insert into "user" (id, email, password, name) values (2, '456@qq.com', crypt('1234abcd', gen_salt('bf',8)), '张三');
+```
+
+查询：
+```
+select crypt('1234abcd', password)=password from "user" where id=1;
+```
+
+数据库显示：
+
+![密码显示](/Users/liuhanbing/Documents/javatrain/weibo/ui/密码显示.jpg)
+
